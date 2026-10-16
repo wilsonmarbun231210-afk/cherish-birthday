@@ -1,4 +1,3 @@
-function closeAll(){document.querySelectorAll('.window').forEach(w=>w.classList.remove('open'))}
 <!doctype html>
 <html lang="id">
 <head>
@@ -31,6 +30,8 @@ body.gated .desktop,body.gated .taskbar{visibility:hidden}.gate{position:fixed;i
 <section class="window" id="letter"><div class="frame"><div class="controls"><button onclick="closeAll()">—</button><button onclick="closeAll()">×</button></div><div class="letter"><div><h2>to my special one,</h2><p>Happy birthday, Cherish!<br><br>yooo Cherish habede yaa semoga kamu selalu di berikan kesehatan oleh tuhan dan panjang umurnya yaa Cherish makasih ya udh mau jadi temen aku dari tk lohh sampe kita sma wkwkkw makasih ya semoga tuhan selalu memberkati kamu dan keluargaa<br><br>With love,<br>Wilson ♡</p></div><div class="bouquet">💐</div></div></div></section>
 <div class="lightbox" id="lightbox"><img src="" alt="Foto kenangan"></div>
 <script>
+function closeAll(){document.querySelectorAll('.window').forEach(w=>w.classList.remove('open'))}
+
 document.querySelectorAll('.app').forEach(b=>b.addEventListener('click',()=>{closeAll();b.classList.remove('selected');void b.offsetWidth;b.classList.add('selected');document.getElementById(b.dataset.open).classList.add('open')}));document.querySelectorAll('.photo').forEach(p=>p.addEventListener('click',()=>{const im=p.querySelector('img');if(im&&im.naturalWidth){const box=document.getElementById('lightbox');box.querySelector('img').src=im.src;box.classList.add('open')}}));document.getElementById('lightbox').onclick=e=>e.currentTarget.classList.remove('open');document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();document.getElementById('lightbox').classList.remove('open')}});
 </script></body></html>
 
